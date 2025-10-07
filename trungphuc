@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trung Phúc Marketing — Áo Phông Nam</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --card:#0f0f10;
+      --muted:#9b9b9b;
+      --accent:#d1a34a; /* sang trọng vàng/camel */
+      --glass: rgba(255,255,255,0.03);
+      --success:#38b000;
+      --danger:#ff5c5c;
+      --max-width:1200px;
+      --shadow: 0 6px 20px rgba(2,2,2,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg) 0%, #050505 100%);
+      color:#eee;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      padding-bottom:60px;
+    }
+
+    /* layout */
+    .container{
+      max-width:var(--max-width);
+      margin:28px auto;
+      padding:0 20px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:18px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+      border-radius:14px;
+      box-shadow:var(--shadow);
+      position:sticky;
+      top:14px;
+      z-index:20;
+      backdrop-filter: blur(6px);
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#b8862a);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#0b0b0b;
+      font-size:18px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.6);
+    }
+    .brand h1{margin:0;font-size:16px;letter-spacing:0.4px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:14px;align-items:center}
+    nav a{
+      color:#eee;
+      text-decoration:none;
+      padding:8px 12px;
+      border-radius:8px;
+      font-weight:600;
+      font-size:14px;
+    }
+    nav a:hover{background:var(--glass)}
+    .btn{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius:10px;
+      background:transparent;
+      color:#eee;
+      border:1px solid rgba(255,255,255,0.06);
+      cursor:pointer;
+      font-weight:700;
+    }
+    .btn.primary{
+      background:linear-gradient(90deg,var(--accent),#b8862a);
+      color:#080808;
+      border:0;
+      box-shadow: 0 8px 24px rgba(209,163,74,0.12);
+    }
+
+    /* hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:26px;
+      align-items:center;
+      margin-top:26px;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:30px;
+      border-radius:16px;
+      box-shadow:var(--shadow);
+    }
+    .hero h2{margin:0 0 8px 0;font-size:32px}
+    .hero p{color:var(--muted);margin:0 0 18px 0}
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .highlight{
+      display:inline-block;
+      padding:6px 10px;border-radius:999px;
+      background:rgba(209,163,74,0.12);
+      color:var(--accent);
+      font-weight:700;
+      font-size:13px;
+    }
+
+    /* product grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:18px;
+      margin-top:26px;
+    }
+    @media (max-width:980px){ .hero{grid-template-columns:1fr} .grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){ .grid{grid-template-columns:1fr} header{flex-direction:column;align-items:flex-start} }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      border-radius:12px;
+      padding:14px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.6);
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .thumb{
+      min-width:120px;
+      width:120px;
+      height:120px;
+      border-radius:10px;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,#111,#0b0b0b);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .thumb img{max-width:100%;height:auto;display:block}
+    .info{flex:1}
+    .info h3{margin:0;font-size:16px}
+    .price{font-weight:800;margin-top:8px}
+    .muted{color:var(--muted);font-size:13px;margin-top:6px}
+    .actions{display:flex;gap:8px;margin-top:12px}
+
+    /* cart panel */
+    .cart-btn{
+      position:relative;
+    }
+    .cart-count{
+      position:absolute;
+      top:-8px;right:-8px;
+      font-size:12px;
+      background:var(--danger);
+      color:white;
+      padding:4px 7px;border-radius:999px;font-weight:700;
+      box-shadow:0 6px 16px rgba(0,0,0,0.5);
+    }
+
+    /* drawer */
+    .drawer{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      width:360px;
+      max-width:calc(100% - 36px);
+      background:linear-gradient(180deg,#0b0b0b,#070707);
+      border-radius:14px;
+      box-shadow:0 18px 50px rgba(0,0,0,0.7);
+      padding:14px;
+      transform:translateY(100%);
+      transition:transform .28s cubic-bezier(.2,.9,.3,1);
+      z-index:50;
+    }
+    .drawer.open{transform:translateY(0)}
+    .cart-list{max-height:320px;overflow:auto;margin-top:6px}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;background:rgba(255,255,255,0.01);margin-bottom:8px}
+    .cart-item img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+    .qty{display:flex;gap:8px;align-items:center}
+    .qty button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:6px;border-radius:8px;color:#fff;cursor:pointer}
+    .total-row{display:flex;justify-content:space-between;font-weight:800;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.03);margin-top:10px}
+
+    /* footer */
+    footer{margin-top:28px;padding:18px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);display:flex;justify-content:space-between;gap:12px;align-items:center}
+    .small{color:var(--muted);font-size:13px}
+
+    /* contact & testimonials */
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+    @media (max-width:900px){.split{grid-template-columns:1fr}}
+
+    .form input, .form textarea{
+      width:100%;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);color:inherit;margin-top:8px
+    }
+    .badge{font-size:13px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);display:inline-block}
+    .testimonial{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px}
+
+    /* tiny helpers */
+    .muted-2{color:rgba(255,255,255,0.6);font-size:13px}
+    .center{display:flex;align-items:center;justify-content:center}
+    .price-vnd::after{content:" ₫";font-weight:600}
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">TP</div>
+        <div>
+          <h1>Trung Phúc Marketing</h1>
+          <p>Áo phông nam — đẹp • sịn • sang</p>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#home">Trang chủ</a></li>
+          <li><a href="#products">Sản phẩm</a></li>
+          <li><a href="#about">Giới thiệu</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+          <li>
+            <button class="btn cart-btn" id="openCartBtn" aria-expanded="false">
+              Giỏ hàng
+              <span class="cart-count" id="cartCount" style="display:none">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-card">
+        <div class="highlight">Mua sỉ & lẻ • 100.000 - 200.000 ₫</div>
+        <h2>Áo phông nam — Sang trọng & Tối giản</h2>
+        <p>Chọn lựa những chiếc áo phông chất lượng, form chuẩn, phù hợp mặc đi chơi hoặc phối layer. Giá rõ ràng — cam kết chất vải và form.</p>
+        <div class="cta-row">
+          <a href="#products" class="btn primary">Xem sản phẩm</a>
+          <button class="btn" onclick="alert('Gọi hotline: 090x xxx xxx')">Gọi ngay</button>
+        </div>
+
+        <div style="margin-top:18px" class="muted-2">
+          <strong>Bảo hành đổi size</strong> trong 7 ngày • Thanh toán khi nhận hàng
+        </div>
+      </div>
+
+      <aside style="display:flex;flex-direction:column;gap:12px">
+        <div class="hero-card center" style="flex-direction:column;align-items:flex-start">
+          <div class="muted">Pick của tuần</div>
+          <h3 style="margin:6px 0 0 0">Áo phông Classic Black</h3>
+          <div class="muted-2" style="margin-top:8px">Form vừa vặn, vải cotton dày dặn, màu đen sâu.</div>
+          <div style="margin-top:12px" class="price">150.000 <span class="price-vnd"></span></div>
+          <div style="margin-top:12px">
+            <button class="btn primary" onclick="addToCart('tp-001')">Thêm vào giỏ</button>
+          </div>
+        </div>
+
+        <div class="hero-card center" style="padding:12px;flex-direction:column">
+          <div class="muted">Free shipping</div>
+          <h4 style="margin:6px 0 0 0">Miễn phí khi đơn ≥ 600.000 ₫</h4>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products">
+      <h2 style="margin-top:28px">Sản phẩm</h2>
+      <div class="grid" id="productGrid">
+        <!-- JS sẽ render sản phẩm ở đây -->
+      </div>
+    </section>
+
+    <!-- about / testimonials / contact -->
+    <section id="about">
+      <div class="split">
+        <div class="hero-card">
+          <h3>Giới thiệu</h3>
+          <p class="muted-2">Trung Phúc Marketing — chuyên phân phối áo phông nam chất lượng. Chúng tôi tuyển chọn vải, kiểm soát form, và cam kết đổi trả khi có lỗi sản xuất.</p>
+          <ul style="margin-top:12px;color:var(--muted)">
+            <li>Chất vải: cotton & cotton pha</li>
+            <li>Size: M / L / XL / XXL</li>
+            <li>Giao hàng: COD toàn quốc</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="hero-card">
+            <h3>Feedback khách</h3>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+              <div class="testimonial">
+                <strong>Nam</strong> <div class="muted">— Hà Nội</div>
+                <div class="muted-2" style="margin-top:6px">Áo mặc thoáng, form chuẩn. Giao nhanh.</div>
+              </div>
+              <div class="testimonial">
+                <strong>Hùng</strong> <div class="muted">— TP.HCM</div>
+                <div class="muted-2" style="margin-top:6px">Giá 150k mà chất ổn, rất đáng tiền.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card" style="margin-top:12px">
+            <h3>Liên hệ nhanh</h3>
+            <div class="muted-2">Hotline: <strong>090x xxx xxx</strong></div>
+            <div class="muted-2" style="margin-top:6px">Email: <strong>info@trungphuc.marketing</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- contact form -->
+    <section id="contact" style="margin-top:18px">
+      <div class="hero-card">
+        <h3>Liên hệ</h3>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px">
+          <div style="flex:1;min-width:240px">
+            <label class="muted">Tên</label>
+            <input id="contactName" placeholder="Tên của bạn" />
+            <label class="muted" style="margin-top:8px;display:block">Số điện thoại / Email</label>
+            <input id="contactInfo" placeholder="090x... hoặc email" />
+          </div>
+          <div style="flex:1;min-width:240px">
+            <label class="muted">Nội dung</label>
+            <textarea id="contactMsg" rows="4" placeholder="Mình cần tư vấn size / giá sỉ..."></textarea>
+            <div style="margin-top:10px">
+              <button class="btn primary" onclick="submitContact()">Gửi liên hệ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <div style="font-weight:800">Trung Phúc Marketing</div>
+        <div class="small">Áo phông nam • Giá 100.000 - 200.000 ₫</div>
+      </div>
+      <div class="small">© <span id="year"></span> Trung Phúc Marketing — All rights reserved</div>
+    </footer>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cartDrawer" class="drawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800">Giỏ hàng của bạn</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="muted-2" id="drawerItemsCount">0 sản phẩm</div>
+        <button class="btn" id="closeCartBtn">Đóng</button>
+      </div>
+    </div>
+
+    <div class="cart-list" id="cartList">
+      <!-- items -->
+    </div>
+
+    <div class="total-row">
+      <div>Tổng</div>
+      <div id="cartTotal">0 ₫</div>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn" id="clearCartBtn">Xóa giỏ</button>
+      <button class="btn primary" id="checkoutBtn">Thanh toán</button>
+    </div>
+  </div>
+
+  <script>
+    // ---------- DATA ----------
+    const PRODUCTS = [
+      { id:'tp-001', name:'Classic Black', price:150000, desc:'Áo phông đen, form vừa, cotton dày', img:'https://i.imgur.com/1bX5QH6.png' },
+      { id:'tp-002', name:'Essential White', price:140000, desc:'Áo trắng basic, dễ phối', img:'https://i.imgur.com/7b7i3sY.png' },
+      { id:'tp-003', name:'Heather Grey', price:130000, desc:'Màu xám nhẹ, mặt vải mịn', img:'https://i.imgur.com/0rVeh4p.png' },
+      { id:'tp-004', name:'Navy Tee', price:160000, desc:'Xanh navy lịch sự, form ôm nhẹ', img:'https://i.imgur.com/qkdpN.jpg' },
+      { id:'tp-005', name:'Olive Minimal', price:180000, desc:'Tông olive cá tính, vải cao cấp', img:'https://i.imgur.com/YN7Q9.png' },
+      { id:'tp-006', name:'Street Charcoal', price:200000, desc:'Charcoal premium, limited edition', img:'https://i.imgur.com/2nCt3Sbl.png' }
+    ];
+    // Note: images are representative hosted on imgur. Replace with your assets if needed.
+
+    // ---------- UTIL ----------
+    const formatVND = n => n.toLocaleString('vi-VN') + ' ₫';
+
+    // ---------- RENDER PRODUCTS ----------
+    const productGrid = document.getElementById('productGrid');
+    function renderProducts(){
+      productGrid.innerHTML = '';
+      PRODUCTS.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="thumb"><img src="${p.img}" alt="${p.name}"></div>
+          <div class="info">
+            <h3>${p.name}</h3>
+            <div class="muted">${p.desc}</div>
+            <div class="price">${p.price.toLocaleString('vi-VN')} <span class="price-vnd"></span></div>
+            <div class="actions">
+              <button class="btn" onclick="openQuick(${JSON.stringify(p).replace(/"/g,'&quot;')})">Xem</button>
+              <button class="btn primary" onclick="addToCart('${p.id}')">Thêm vào giỏ</button>
+            </div>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+    }
+
+    // ---------- CART (localStorage) ----------
+    const CART_KEY = 'tp_cart_v1';
+
+    function getCart(){
+      try{
+        return JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+      }catch(e){ return {} }
+    }
+    function saveCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartUI(); }
+
+    function addToCart(productId, qty=1){
+      const cart = getCart();
+      cart[productId] = (cart[productId] || 0) + qty;
+      saveCart(cart);
+      // small animation / feedback
+      const btn = document.getElementById('openCartBtn');
+      btn.animate([{transform:'scale(1.0)'},{transform:'scale(1.05)'},{transform:'scale(1.0)'}],{duration:250});
+    }
+
+    function removeFromCart(productId){
+      const cart = getCart();
+      delete cart[productId];
+      saveCart(cart);
+    }
+    function setQty(productId, qty){
+      const cart = getCart();
+      if(qty <= 0) delete cart[productId];
+      else cart[productId] = qty;
+      saveCart(cart);
+    }
+    function clearCart(){ localStorage.removeItem(CART_KEY); updateCartUI(); }
+
+    // ---------- UI / Drawer ----------
+    const cartDrawer = document.getElementById('cartDrawer');
+    const openCartBtn = document.getElementById('openCartBtn');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const cartCount = document.getElementById('cartCount');
+    const drawerItemsCount = document.getElementById('drawerItemsCount');
+    const cartList = document.getElementById('cartList');
+    const cartTotal = document.getElementById('cartTotal');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    openCartBtn.addEventListener('click', () => {
+      cartDrawer.classList.add('open');
+      cartDrawer.setAttribute('aria-hidden','false');
+    });
+    closeCartBtn.addEventListener('click', ()=> {
+      cartDrawer.classList.remove('open');
+      cartDrawer.setAttribute('aria-hidden','true');
+    });
+
+    clearCartBtn.addEventListener('click', ()=> {
+      if(confirm('Xóa toàn bộ giỏ hàng?')) clearCart();
+    });
+
+    checkoutBtn.addEventListener('click', ()=> {
+      const cart = getCart();
+      const items = Object.keys(cart);
+      if(items.length === 0){ alert('Giỏ hàng đang rỗng.'); return; }
+      // Fake checkout flow
+      const total = calcTotal();
+      if(confirm('Tổng đơn hàng: ' + formatVND(total) + '\\nXác nhận đặt hàng?')){
+        alert('Cảm ơn! Đơn hàng đã được ghi (demo). Giao hàng COD.');
+        clearCart();
+      }
+    });
+
+    function updateCartUI(){
+      const cart = getCart();
+      const entries = Object.entries(cart);
+      // count
+      const totalItems = entries.reduce((s,[k,v])=> s+v,0);
+      if(totalItems>0){
+        cartCount.style.display='inline-block';
+        cartCount.textContent = totalItems;
+      } else cartCount.style.display='none';
+
+      drawerItemsCount.textContent = totalItems + ' sản phẩm';
+
+      // render list
+      cartList.innerHTML = '';
+      let total = 0;
+      if(entries.length === 0){
+        cartList.innerHTML = '<div class="muted-2" style="padding:18px;text-align:center">Giỏ hàng trống — thêm sản phẩm để thanh toán</div>';
+      } else {
+        entries.forEach(([id,qty])=>{
+          const p = PRODUCTS.find(x=>x.id===id);
+          if(!p) return;
+          total += p.price * qty;
+          const item = document.createElement('div');
+          item.className = 'cart-item';
+          item.innerHTML = `
+            <img src="${p.img}" alt="${p.name}"/>
+            <div style="flex:1">
+              <div style="font-weight:700">${p.name}</div>
+              <div class="muted-2">${p.price.toLocaleString('vi-VN')} ₫</div>
+              <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center">
+                <div class="qty">
+                  <button onclick="setQty('${id}', ${qty-1})">−</button>
+                  <div style="min-width:28px;text-align:center">${qty}</div>
+                  <button onclick="setQty('${id}', ${qty+1})">+</button>
+                </div>
+                <button class="btn" onclick="removeFromCart('${id}')">Xóa</button>
+              </div>
+            </div>
+          `;
+          cartList.appendChild(item);
+        });
+      }
+      cartTotal.textContent = formatVND(total);
+    }
+
+    function calcTotal(){
+      const cart = getCart();
+      return Object.entries(cart).reduce((s,[id,qty])=>{
+        const p = PRODUCTS.find(x=>x.id===id);
+        return p ? s + p.price*qty : s;
+      },0);
+    }
+
+    // ---------- QUICK VIEW (modal-lite) ----------
+    function openQuick(p){
+      // simple modal using confirm/prompt for demo
+      const detail = `${p.name}\\n\\n${p.desc}\\nGiá: ${p.price.toLocaleString('vi-VN')} ₫`;
+      if(confirm(detail + "\\n\\nThêm vào giỏ?")){
+        addToCart(p.id);
+        alert('Đã thêm: ' + p.name);
+      }
+    }
+
+    // ---------- CONTACT FORM ----------
+    function submitContact(){
+      const name = document.getElementById('contactName').value.trim();
+      const info = document.getElementById('contactInfo').value.trim();
+      const msg = document.getElementById('contactMsg').value.trim();
+      if(!name || !info || !msg){ alert('Vui lòng điền đầy đủ thông tin.'); return; }
+      // fake send
+      alert('Cảm ơn ' + name + '! Tin nhắn của bạn đã được gửi. Chúng tôi sẽ liên hệ sớm.');
+      document.getElementById('contactName').value='';
+      document.getElementById('contactInfo').value='';
+      document.getElementById('contactMsg').value='';
+    }
+
+    // ---------- INITIALIZE ----------
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts();
+    updateCartUI();
+
+    // keep UI in sync when storage changes in another tab
+    window.addEventListener('storage', ()=> updateCartUI());
+  </script>
+
+</body>
+</html>
